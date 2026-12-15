@@ -1,0 +1,48 @@
+.container{
+    /* display: flex; */
+  
+  
+    .container-1{
+        display: flex;
+          justify-content: space-between;
+          margin-bottom: 20px;
+          align-items: self-start;
+          
+}
+    }
+    .container-2{
+        display: flex;
+        justify-content: space-between;
+        align-items: center center;
+         margin-bottom: 20px;
+
+
+
+    }
+    .container-3{
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 20px;
+
+     
+    }
+
+    .box{
+        box-sizing: border-box;
+          border: 2px solid;
+          height: 300px;
+            width: 300px;
+           
+            text-align: center;
+            
+    }
+
+    .box:nth-child(odd){
+        background-color: brown;
+    }
+    .box:nth-child(even){
+        background-color: blue;
+    }
+
+
