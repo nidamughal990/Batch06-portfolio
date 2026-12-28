@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Professional Calculator</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e293b, #475569);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 40px;
+        }
+
+        .calculator {
+            background: #ffffff;
+            width: 300px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px #111827;
+        }
+
+        h1 {
+            color: #334155;
+            font-size: 25px;
+        }
+
+        p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        #display {
+            width: 90%;
+            height: 55px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 25px;
+            text-align: right;
+            padding: 5px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        button {
+            width: 58px;
+            height: 55px;
+            margin: 4px;
+            border: none;
+            border-radius: 12px;
+            background: #e2e8f0;
+            color: #334155;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #94a3b8;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .operator {
+            background: #6366f1;
+            color: white;
+        }
+
+        .operator:hover {
+            background: #4f46e5;
+        }
+
+        .clear {
+            background: #ef4444;
+            color: white;
+            width: 125px;
+        }
+
+        .clear:hover {
+            background: #dc2626;
+        }
+
+        .equal {
+            background: #16a34a;
+            color: white;
+        }
+
+        .equal:hover {
+            background: #15803d;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator">
+
+        <h1>Professional Calculator</h1>
+        <p>Simple • Smart • Accurate</p>
+
+        <input type="text" id="display" readonly>
+        <br>
+
+        <button class="clear" onclick="clearDisplay()">AC</button>
+        <button onclick="deleteLast()">DEL</button>
+        <button class="operator" onclick="press('/')">÷</button>
+        <br>
+
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button class="operator" onclick="press('*')">×</button>
+        <br>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button class="operator" onclick="press('-')">−</button>
+        <br>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button class="operator" onclick="press('+')">+</button>
+        <br>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+        <div class="footer">
+            PROFESSIONAL EDITION
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
