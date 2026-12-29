@@ -3,96 +3,143 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GradeBloom</title>
+<title>My Todo List</title>
 <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    background: linear-gradient(135deg, #d9e8e3, #e8e3f2);
     min-height: 100vh;
-    padding: 30px 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
   }
-  .container {
-    background: #ffffff;
-    max-width: 600px;
-    margin: 30px auto;
-    padding: 35px;
-    border-radius: 16px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  .wrapper {
+    background: #eef0f3;
+    width: 100%;
+    max-width: 450px;
+    padding: 32px;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(60, 70, 90, 0.18);
   }
-  h1 { text-align: center; color: #1e3a5f; margin-bottom: 8px; }
-  .subtitle { text-align: center; color: #64748b; margin-bottom: 30px; }
-  h2 { color: #1e40af; font-size: 18px; margin: 25px 0 12px; }
-  .input-row { display: flex; gap: 10px; }
+  h1 { color: #23404d; font-size: 29px; margin-bottom: 6px; }
+  .subtitle { color: #7a8794; margin-bottom: 24px; font-size: 14px; }
+  .inputField { display: flex; gap: 10px; margin-bottom: 24px; }
   input {
     flex: 1;
-    padding: 13px;
-    border: 2px solid #cbd5e1;
-    border-radius: 10px;
-    font-size: 16px;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 2px solid #d3dae2;
+    border-radius: 12px;
     outline: none;
-  }
-  input:focus { border-color: #2563eb; }
-  button {
-    padding: 13px 20px;
-    background: #2563eb;
-    color: white;
-    border: none;
-    border-radius: 10px;
     font-size: 15px;
+    background: #e3e7ec;
+    color: #23404d;
+  }
+  input:focus { border-color: #2a9d8f; background: #eef0f3; }
+  #addBtn {
+    width: 50px;
+    border: none;
+    border-radius: 12px;
+    background: #2a9d8f;
+    color: white;
+    font-size: 24px;
     cursor: pointer;
   }
-  button:hover { background: #1d4ed8; }
-  #gradesList { display: flex; flex-wrap: wrap; gap: 10px; min-height: 45px; }
-  .grade-item {
-    background: #dbeafe;
-    color: #1e40af;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-weight: bold;
-  }
-  .empty { color: #94a3b8; }
-  .summary {
-    background: #f1f5f9;
-    padding: 20px;
-    border-radius: 12px;
-    margin-top: 10px;
-  }
-  .row {
+  #addBtn:hover { background: #21867a; }
+  .taskHeading {
     display: flex;
     justify-content: space-between;
-    padding: 12px 0;
-    border-bottom: 1px solid #e2e8f0;
-    color: #334155;
+    align-items: center;
+    margin-bottom: 14px;
   }
-  .row:last-child { border-bottom: none; }
-  .row b { color: #2563eb; }
-  .footer { text-align: center; color: #94a3b8; margin-top: 25px; font-size: 14px; }
+  .taskHeading h3 { color: #23404d; font-size: 16px; }
+  #taskCount {
+    background: #cfe8e3;
+    color: #1f6f66;
+    padding: 4px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+  ul { list-style: none; }
+  li {
+    background: #e3e7ec;
+    border-left: 4px solid #2a9d8f;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: #334155;
+    font-size: 15px;
+  }
+  li span { flex: 1; overflow-wrap: anywhere; }
+  .deleteBtn {
+    border: none;
+    background: #f6d9d4;
+    color: #c75146;
+    padding: 7px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  .deleteBtn:hover { background: #c75146; color: white; }
+  .footer {
+    border-top: 1px solid #d3dae2;
+    padding-top: 18px;
+    margin-top: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  #pendingText { color: #7a8794; font-size: 13px; }
+  #clearBtn {
+    background: #e76f51;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+  }
+  #clearBtn:hover { background: #d65d3f; }
+  #emptyMessage {
+    text-align: center;
+    color: #98a4b0;
+    padding: 22px 5px;
+    font-size: 14px;
+  }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <h1>GradeBloom</h1>
-  <p class="subtitle">Track Your Grades Easily</p>
+<div class="wrapper">
+  <h1>📝 My Todo List</h1>
+  <p class="subtitle">Organize your day, one task at a time.</p>
 
-  <h2>Enter Your Grade</h2>
-  <div class="input-row">
-    <input type="number" id="gradeInput" placeholder="Enter grade (0 - 5)" step="0.1" min="0" max="5">
-    <button id="addBtn">Add Grade +</button>
+  <div class="inputField">
+    <input type="text" id="todoInput" placeholder="What needs to be done?">
+    <button id="addBtn">+</button>
   </div>
 
-  <h2>My Grades</h2>
-  <div id="gradesList"><span class="empty">No grades added yet</span></div>
-
-  <h2>My Summary</h2>
-  <div class="summary">
-    <div class="row"><span>Total Grades:</span><b id="count">0</b></div>
-    <div class="row"><span>Sum of Grades:</span><b id="sum">0.0</b></div>
-    <div class="row"><span>Average Grade:</span><b id="average">0.00</b></div>
+  <div class="taskHeading">
+    <h3>📋 My Tasks</h3>
+    <span id="taskCount">0 Tasks</span>
   </div>
 
-  <p class="footer">GradeBloom - Web Development Project</p>
+  <ul id="todoList"></ul>
+  <div id="emptyMessage">No tasks yet. Add your first task!</div>
+
+  <div class="footer">
+    <span id="pendingText">0 tasks remaining</span>
+    <button id="clearBtn">Clear All</button>
+  </div>
 </div>
 
 <script src="script.js"></script>
