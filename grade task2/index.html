@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GradeBloom</title>
+<style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3a5f, #2563eb);
+    min-height: 100vh;
+    padding: 30px 15px;
+  }
+  .container {
+    background: #ffffff;
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+  }
+  h1 { text-align: center; color: #1e3a5f; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #64748b; margin-bottom: 30px; }
+  h2 { color: #1e40af; font-size: 18px; margin: 25px 0 12px; }
+  .input-row { display: flex; gap: 10px; }
+  input {
+    flex: 1;
+    padding: 13px;
+    border: 2px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+  }
+  input:focus { border-color: #2563eb; }
+  button {
+    padding: 13px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  button:hover { background: #1d4ed8; }
+  #gradesList { display: flex; flex-wrap: wrap; gap: 10px; min-height: 45px; }
+  .grade-item {
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-weight: bold;
+  }
+  .empty { color: #94a3b8; }
+  .summary {
+    background: #f1f5f9;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #e2e8f0;
+    color: #334155;
+  }
+  .row:last-child { border-bottom: none; }
+  .row b { color: #2563eb; }
+  .footer { text-align: center; color: #94a3b8; margin-top: 25px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>GradeBloom</h1>
+  <p class="subtitle">Track Your Grades Easily</p>
+
+  <h2>Enter Your Grade</h2>
+  <div class="input-row">
+    <input type="number" id="gradeInput" placeholder="Enter grade (0 - 5)" step="0.1" min="0" max="5">
+    <button id="addBtn">Add Grade +</button>
+  </div>
+
+  <h2>My Grades</h2>
+  <div id="gradesList"><span class="empty">No grades added yet</span></div>
+
+  <h2>My Summary</h2>
+  <div class="summary">
+    <div class="row"><span>Total Grades:</span><b id="count">0</b></div>
+    <div class="row"><span>Sum of Grades:</span><b id="sum">0.0</b></div>
+    <div class="row"><span>Average Grade:</span><b id="average">0.00</b></div>
+  </div>
+
+  <p class="footer">GradeBloom - Web Development Project</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
